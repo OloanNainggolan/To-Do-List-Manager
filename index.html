@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Todo List</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header dengan Waktu dan Tanggal -->
+        <div class="header-section">
+            <div class="time-date-wrapper">
+                <div class="current-time" id="current-time">00:00:00</div>
+                <div class="current-date" id="current-date">Loading...</div>
+            </div>
+            <h1 class="title"><i class="fas fa-tasks"></i> Professional Todo Manager</h1>
+        </div>
+        
+        <!-- Statistik Tasks -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-list"></i>
+                <div class="stat-info">
+                    <span class="stat-number" id="total-tasks">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <span class="stat-number" id="pending-tasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div class="stat-info">
+                    <span class="stat-number" id="completed-tasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="stat-info">
+                    <span class="stat-number" id="overdue-tasks">0</span>
+                    <span class="stat-label">Overdue</span>
+                </div>
+            </div>
+        </div>
+        
+        <form id="todo-form" class="todo-form">
+            <input type="text" id="task-input" placeholder="Add a new task..." required>
+            <select id="category-input" class="category-select" required>
+                <option value="" disabled selected>Category</option>
+                <option value="work">💼 Work</option>
+                <option value="personal">👤 Personal</option>
+                <option value="shopping">🛒 Shopping</option>
+                <option value="health">💪 Health</option>
+                <option value="other">📌 Other</option>
+            </select>
+            <select id="priority-input" class="priority-select" required>
+                <option value="" disabled selected>Priority</option>
+                <option value="high">🔴 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+            </select>
+            <input type="date" id="date-input" required>
+            <button type="submit" class="add-btn"><i class="fas fa-plus"></i></button>    
+        </form>
+        
+        <div class="filter">
+            <input type="text" id="filter-input" placeholder="🔍 Search tasks...">
+            <select id="filter-status" class="filter-select">
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Overdue">Overdue</option>
+            </select>
+            <select id="filter-priority" class="filter-select">
+                <option value="all">All Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+            <button id="delete-all" class="delete-all"><i class="fas fa-trash"></i> Delete All</button>
+        </div>
+        
+        <div class="table-wrapper">
+            <table id="todo-list">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-star"></i> Priority</th>
+                        <th><i class="fas fa-tag"></i> Category</th>
+                        <th><i class="fas fa-clipboard-list"></i> Task</th>
+                        <th><i class="far fa-calendar"></i> Due Date</th>
+                        <th><i class="fas fa-hourglass-half"></i> Countdown</th>
+                        <th><i class="fas fa-info-circle"></i> Status</th>
+                        <th><i class="fas fa-cog"></i> Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <script src="JS/Script.js"></script>
+    </div>
+    
+</body>
+</html>
