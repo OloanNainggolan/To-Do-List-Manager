@@ -1,3 +1,4 @@
+
 # Professional Todo Manager
 
 Aplikasi todo list dengan React.js, Firebase Firestore, dan fitur deadline time yang akurat dengan real-time sync.
@@ -40,3 +41,6 @@ Buka browser di http://localhost:5173
 - Vite 5.0.8
 - Firebase 11.x (Firestore)
 - CSS3
+=======
+# To-Do-List-Manager
+>>>>>>> a2da953691a5f66a2d18f8faef336806cf6ec074
