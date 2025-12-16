@@ -1,0 +1,73 @@
+.filter {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 20px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.filter input[type="text"],
+.filter-select {
+  background: white;
+  color: #333;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.filter input[type="text"]:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.filter-select {
+  cursor: pointer;
+}
+
+.delete-all {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  border: none;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(238, 90, 111, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.delete-all:hover {
+  background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(238, 90, 111, 0.6);
+}
+
+.delete-all:active {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .filter {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .filter input[type="text"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter {
+    grid-template-columns: 1fr;
+  }
+}

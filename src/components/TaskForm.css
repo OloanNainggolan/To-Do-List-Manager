@@ -1,0 +1,119 @@
+.todo-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 20px;
+  animation: slideIn 1s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-form input[type="text"],
+.todo-form input[type="date"],
+.todo-form input[type="time"],
+.category-select,
+.priority-select {
+  background: white;
+  color: #333;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.todo-form input[type="text"]:focus,
+.todo-form input[type="date"]:focus,
+.todo-form input[type="time"]:focus,
+.category-select:focus,
+.priority-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.todo-form input[type="text"]:hover,
+.todo-form input[type="date"]:hover,
+.todo-form input[type="time"]:hover,
+.category-select:hover,
+.priority-select:hover {
+  border-color: #667eea;
+}
+
+.category-select,
+.priority-select {
+  cursor: pointer;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 0 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.add-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.add-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.add-btn:active {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .todo-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .todo-form input[type="text"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .todo-form {
+    grid-template-columns: 1fr;
+  }
+  
+  .add-btn {
+    padding: 14px;
+  }
+}

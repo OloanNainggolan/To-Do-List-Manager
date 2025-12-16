@@ -1,0 +1,300 @@
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeInScale 1.4s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.todo-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.todo-table th {
+  padding: 18px 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.todo-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.todo-table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.todo-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.todo-table td {
+  padding: 16px 15px;
+  font-size: 14px;
+}
+
+.todo-table tbody tr.completed {
+  opacity: 0.6;
+  background: #f8f9fa;
+}
+
+.todo-table tbody tr.completed td {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* Badges */
+.priority-badge,
+.category-badge,
+.status-badge,
+.time-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.priority-badge:hover,
+.category-badge:hover,
+.status-badge:hover,
+.time-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Priority Badges */
+.priority-high {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.priority-medium {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffaa00 100%);
+  color: #333;
+  box-shadow: 0 2px 8px rgba(255, 217, 61, 0.3);
+}
+
+.priority-low {
+  background: linear-gradient(135deg, #6bcf7f 0%, #4ac95f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(107, 207, 127, 0.3);
+}
+
+/* Category Badge */
+.category-badge {
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fd1ae 100%);
+  color: #2d5742;
+  box-shadow: 0 2px 8px rgba(127, 209, 174, 0.3);
+}
+
+/* Status Badges */
+.status-pending {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffaa00 100%);
+  color: #333;
+  box-shadow: 0 2px 8px rgba(255, 217, 61, 0.3);
+}
+
+.status-completed {
+  background: linear-gradient(135deg, #6bcf7f 0%, #4ac95f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(107, 207, 127, 0.3);
+}
+
+.status-overdue {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  }
+  50% {
+    box-shadow: 0 2px 16px rgba(255, 107, 107, 0.6);
+  }
+}
+
+/* Time Badge */
+.time-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  font-weight: 700;
+}
+
+/* Countdown */
+.countdown {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.countdown.normal {
+  background: linear-gradient(135deg, #6bcf7f 0%, #4ac95f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(107, 207, 127, 0.3);
+}
+
+.countdown.warning {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffaa00 100%);
+  color: #333;
+  box-shadow: 0 2px 8px rgba(255, 217, 61, 0.3);
+  animation: pulse-warning 2s ease-in-out infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.countdown.urgent {
+  background: linear-gradient(135deg, #ff9a00 0%, #ff6b00 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 154, 0, 0.4);
+  animation: pulse-urgent 1s ease-in-out infinite;
+}
+
+@keyframes pulse-urgent {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(255, 154, 0, 0.4);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(255, 154, 0, 0.6);
+  }
+}
+
+.countdown.overdue {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.complete-btn,
+.delete-btn {
+  border: none;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.complete-btn {
+  background: linear-gradient(135deg, #6bcf7f 0%, #4ac95f 100%);
+  box-shadow: 0 2px 8px rgba(107, 207, 127, 0.3);
+}
+
+.complete-btn:hover {
+  background: linear-gradient(135deg, #4ac95f 0%, #6bcf7f 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 207, 127, 0.5);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ee5a6f 0%, #ff6b6b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.5);
+}
+
+.complete-btn:active,
+.delete-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .todo-table {
+    font-size: 13px;
+  }
+  
+  .todo-table th,
+  .todo-table td {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-wrapper {
+    border-radius: 12px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .complete-btn,
+  .delete-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
